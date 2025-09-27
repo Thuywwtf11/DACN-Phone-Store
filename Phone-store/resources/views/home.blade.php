@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+{{-- resources/views/home.blade.php --}}
+    <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -22,6 +23,10 @@
             margin: 0;
             font-size: 24px;
         }
+        nav {
+            display: flex;
+            align-items: center;
+        }
         nav a {
             color: white;
             margin-left: 20px;
@@ -30,6 +35,18 @@
         }
         nav a:hover {
             text-decoration: underline;
+        }
+        nav form {
+            margin: 0;
+        }
+        nav button {
+            margin-left: 20px;
+            background: #ff4b2b;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
         }
         .banner {
             background: url("https://cdn.tgdd.vn/Products/Images/42/251192/Slider/vi-vn-samsung-galaxy-s23-ultra-5g-8.jpg") no-repeat center/cover;
@@ -102,15 +119,13 @@
 <header>
     <h1>📱 Phone Store</h1>
     <nav>
-        <a href="#">Trang chủ</a>
-        <a href="#">Sản phẩm</a>
-        <a href="#">Liên hệ</a>
-        <a href="#">Giỏ hàng</a>
-        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+        <a href="{{ route('home') }}">Trang chủ</a>
+        <a href="{{ route('products.index') }}">Sản phẩm</a>
+        <a href="{{ route('contact') }}">Liên hệ</a>
+        <a href="{{ route('cart.index') }}">Giỏ hàng</a>
+        <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" style="margin-left:20px; background:#ff4b2b; border:none; padding:8px 15px; border-radius:5px; color:white; cursor:pointer;">
-                Đăng xuất
-            </button>
+            <button type="submit">Đăng xuất</button>
         </form>
     </nav>
 </header>
@@ -172,7 +187,9 @@
 </div>
 
 <footer>
-    <p>&copy; 2025 Phone Store. All rights reserved. | Liên hệ: <a href="mailto:support@phonestore.com">support@phonestore.com</a></p>
+    <p>&copy; 2025 Phone Store. All rights reserved. | Liên hệ:
+        <a href="mailto:support@phonestore.com">support@phonestore.com</a>
+    </p>
 </footer>
 
 </body>

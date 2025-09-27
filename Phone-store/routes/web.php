@@ -22,3 +22,19 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Trang chủ (check session bên trong controller)
 Route::get('/home', [AuthController::class, 'home'])->name('home');
+
+use App\Http\Controllers\ProductController;
+
+Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
+
+
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+// Trang Liên hệ
+Route::view('/contact', 'contact')->name('contact');
+
+// Trang Giỏ hàng
+use App\Http\Controllers\CartController;
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+
+
+
